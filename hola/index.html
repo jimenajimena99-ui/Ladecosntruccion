@@ -15,7 +15,7 @@
   a{color:inherit;text-decoration:none}
   main{max-width:440px;margin:0 auto;padding:44px 16px 36px;position:relative}
   .mini{position:absolute;right:-46px;top:150px;width:120px;transform:rotate(-8deg);z-index:2}
-  body{overflow-x:hidden}
+  html,body{overflow-x:clip}
 
   /* Logo hecho con la misma escalera */
   .logo{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;position:relative;padding-left:30px}
@@ -42,6 +42,11 @@
   .step.en{box-shadow:inset 0 -6px 0 var(--hi)}
   .fin{margin-left:calc(5 * var(--step));border-top:3px solid var(--ink);width:60px;height:0}
 
+  .temas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .temas a{border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;background:#fff}
+  .temas a:nth-child(odd){box-shadow:3px 3px 0 var(--hi)}
+  .temas a:nth-child(even){box-shadow:3px 3px 0 var(--pop)}
+  .temas a:active{transform:translate(2px,2px);box-shadow:none}
   .pie{margin-top:36px;font-size:14px;color:var(--soft);font-weight:600;line-height:1.6}
   .pie b{color:var(--ink)}
 
@@ -62,11 +67,11 @@
     <a class="step main in" style="--i:0;--d:3" href="../cuestionario/">
       <span class="num">01</span><b>¿Con quién empiezo? <span aria-hidden="true">→</span></b><small>8 preguntas · 3 min · te recomendamos psicóloga o psicólogo</small>
     </a>
-    <a class="step en in" style="--i:1;--d:4" href="https://hub.holaelo.app/agendar/la-deconstrucion-o96qjq/" target="_blank" rel="noopener">
-      <span class="num">02</span><b>Agenda tu cita <span aria-hidden="true">↗</span></b><small>En línea, presencial o en pareja</small>
+    <a class="step en in" style="--i:1;--d:4" href="../#como">
+      <span class="num">02</span><b>Agenda tu cita <span aria-hidden="true">→</span></b><small>Así funciona: responde, elige y agenda</small>
     </a>
     <a class="step in" style="--i:2;--d:5" href="../#equipo">
-      <span class="num">03</span><b>Psicólogos <span aria-hidden="true">→</span></b><small>Conoce al equipo y su enfoque</small>
+      <span class="num">03</span><b>Busca psicólogo <span aria-hidden="true">→</span></b><small>Filtra por tema, modalidad y presupuesto</small>
     </a>
     <a class="step wa in" style="--i:3;--d:6" href="https://wa.me/message/FCKBBMJKQZRLE1" target="_blank" rel="noopener">
       <span class="num">04</span><b>WhatsApp <span aria-hidden="true">↗</span></b><small>¿Dudas? Te contesta una persona</small>
@@ -77,7 +82,14 @@
     <div class="fin in" style="--d:8" aria-hidden="true"></div>
   </nav>
 
-  <p class="pie in" style="--d:9"><b>Todos los días · 8 a 21 h (CDMX)</b><br>En línea · CDMX · Texcoco · Irapuato</p>
+  <p class="kick in" style="--d:9">¿Qué te gustaría trabajar?</p>
+  <nav class="temas in" style="--d:10" aria-label="Buscar por tema">
+    <a href="../?tema=ansiedad#equipo">Ansiedad</a><a href="../?tema=depresion#equipo">Depresión</a><a href="../?tema=duelo#equipo">Duelo</a>
+    <a href="../?tema=autoestima#equipo">Autoestima</a><a href="../?tema=familia#equipo">Relaciones</a><a href="../?tema=trauma#equipo">Trauma</a>
+    <a href="../?para=pareja#equipo">Pareja</a><a href="../?para=adolescentes#equipo">Adolescentes</a>
+  </nav>
+
+  <p class="pie in" style="--d:11"><b>Todos los días · 8 a 21 h (CDMX)</b><br>En línea · CDMX · Texcoco · Irapuato</p>
 </main>
 </body>
 </html>

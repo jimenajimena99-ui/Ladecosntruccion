@@ -1,8 +1,8 @@
 /* main = color protagonista · pop = figuras y sombras · hi = resaltador · deep = sección oscura */
 :root{--bg:#ffffff;--paper:#f6f9f8;--ink:#103638;--soft:#587274;--main:#0e9696;--pop:#ffc23d;--hi:#ffc6dc;--deep:#0f3436}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px;position:relative}

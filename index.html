@@ -67,6 +67,9 @@
   .bus-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:2px dashed rgba(16,54,56,.2);font-size:15px}
   .bus-pie b{font-weight:800;color:var(--main)}
   .limpiar{background:none;border:0;font-weight:700;text-decoration:underline;color:var(--soft)}
+  .rapido{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 18px;font-size:14px;font-weight:600;color:var(--soft)}
+  .rapido button{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px;color:var(--ink)}
+  .rapido button:hover{background:var(--pop)}
   .vacio{border:2px dashed var(--ink);border-radius:22px;padding:28px;text-align:center;background:#fff}
   .vacio p{max-width:56ch;margin:0 auto 16px}
   .elo-how{margin-top:36px;font-size:15px;color:var(--soft);max-width:70ch}
@@ -195,6 +198,10 @@
     </div>
     <form class="buscador" id="buscador" onsubmit="return false">
       <p class="bus-t">Buscador de psicólogo</p>
+      <div class="rapido" aria-label="Lo más buscado"><span>Lo más buscado:</span>
+        <button type="button" data-t="ansiedad">Ansiedad</button><button type="button" data-t="depresion">Depresión</button><button type="button" data-t="duelo">Duelo</button>
+        <button type="button" data-t="autoestima">Autoestima</button><button type="button" data-p="pareja">Pareja</button><button type="button" data-p="adolescentes">Adolescentes</button>
+      </div>
       <div class="bus-grid">
         <label>¿Qué quieres trabajar?
           <select id="fTema"><option value="">Cualquier tema</option></select></label>
@@ -205,7 +212,7 @@
         <label>Presupuesto por sesión <output id="fMaxTxt">Sin límite</output>
           <input type="range" id="fMax" min="580" max="1300" step="20" value="1300"></label>
       </div>
-      <div class="bus-pie"><p id="cuenta" role="status"></p><button type="reset" class="limpiar">Limpiar filtros</button></div>
+      <div class="bus-pie"><p id="cuenta" role="status"></p><span><a class="limpiar" href="cuestionario/">¿No sabes qué elegir? Haz el cuestionario</a> · <button type="reset" class="limpiar">Limpiar filtros</button></span></div>
     </form>
     <div class="psis" id="psis"></div>
     <div class="vacio" id="vacio" hidden>
@@ -357,6 +364,17 @@
       : `<b>${PSICOLOGOS.length}</b> psicólogas y psicólogos en el equipo`;
   }
   $("buscador").addEventListener("input", filtrar);
+  document.querySelectorAll(".rapido button").forEach(b => b.addEventListener("click", () => {
+    $("buscador").reset();
+    if (b.dataset.t) $("fTema").value = b.dataset.t;
+    if (b.dataset.p) $("fPara").value = b.dataset.p;
+    setTimeout(filtrar);
+  }));
+  // Filtros desde la liga (ej. ?tema=duelo#equipo, usado en la escalera)
+  const q = new URLSearchParams(location.search);
+  if (q.get("tema") && TEMAS.some(t => t[0] === q.get("tema"))) $("fTema").value = q.get("tema");
+  if (["adolescentes", "adultos", "mayores", "pareja"].includes(q.get("para"))) $("fPara").value = q.get("para");
+  if (["linea", "presencial"].includes(q.get("modo"))) $("fModo").value = q.get("modo");
   $("buscador").addEventListener("reset", () => setTimeout(filtrar));
   filtrar();
   }
