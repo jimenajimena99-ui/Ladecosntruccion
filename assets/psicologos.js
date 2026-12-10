@@ -11,8 +11,8 @@ window.PSICOLOGOS = [
     enfoque: "TCC y ACT", estilo: ["tcc"],
     formacion: "Maestría en Psicología Clínica y Peritaje · Tanatóloga",
     edades: ["adolescentes", "adultos"],
-    temas: ["ansiedad", "depresion", "duelo", "trauma", "violencia"],
-    etiquetas: ["Ansiedad y depresión", "Duelo", "Trauma", "Abuso y violencia"],
+    temas: ["ansiedad", "depresion", "duelo", "trauma", "violencia", "tda", "autoestima", "estres", "decisiones", "familia", "apego"],
+    etiquetas: ["Ansiedad y depresión", "TDAH", "Autoestima", "Estrés", "Duelo", "Trauma", "Abuso y violencia"],
     modalidades: { linea: 580, presencial: 640 }, lugares: ["delvalle"], duracion: 60,
     elo: ["Terapia TCC- Jimena", "Terapia TCC- Jimena Col del Valle Presencial"],
     bio: "Integra la Terapia Cognitivo-Conductual con la Terapia de Aceptación y Compromiso para desarrollar herramientas de afrontamiento, ganar flexibilidad psicológica y construir un bienestar que dure."
