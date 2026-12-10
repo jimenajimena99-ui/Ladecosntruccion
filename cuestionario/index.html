@@ -281,29 +281,49 @@ function puntuar(p){
   }
   // Estilo
   if (r.estilo && r.estilo !== "nose" && p.estilo.includes(r.estilo)){ s += 3; motivos.push("Enfoque " + p.enfoque); }
-  // Presupuesto
-  const tope = Number(r.presupuesto || 9999);
+  // Presupuesto: solo se muestra a quien cabe en el presupuesto elegido
+  const tope = relajar.tope ? 9999 : Number(r.presupuesto || 9999);
   const precio = r.modo === "presencial" ? (m.presencial || desde(p)) : r.modo === "linea" ? m.linea : desde(p);
-  if (precio <= tope){ s += 2; if (tope < 9999) motivos.push("Dentro de tu presupuesto ($" + precio + ")"); }
-  else s -= 3;
-  return {s, motivos};
+  if (precio > tope) return null;
+  if (tope < 9999) motivos.push("Dentro de tu presupuesto ($" + precio + ")");
+  // Desempate: quienes encajan igual de bien se turnan, así no salen siempre las mismas personas
+  s += Math.random() * 0.9;
+  return {s, motivos, precio};
 }
 
-function resultados(){
-  let lista = PSICOLOGOS.map(p => ({p, ...(puntuar(p) || {s: null})})).filter(x => x.s !== null).sort((a, b) => b.s - a.s);
-  const hint = document.getElementById("resHint");
-  if (!lista.length){
-    // Sin coincidencias exactas: relajamos modalidad
-    const guard = r.modo; r.modo = "igual";
-    lista = PSICOLOGOS.map(p => ({p, ...(puntuar(p) || {s: null})})).filter(x => x.s !== null).sort((a, b) => b.s - a.s);
-    r.modo = guard;
-    hint.textContent = "No encontramos a alguien con exactamente esa modalidad, pero estas personas encajan con lo que buscas.";
-  } else {
-    hint.textContent = r.para === "pareja" ? "Para terapia de pareja te recomendamos:" : "Las ordenamos según tus respuestas. Abre “Conocer más” para leer su perfil.";
+// Para no repetir siempre a las mismas personas: combina enfoques y rangos de precio.
+// Con presupuesto flexible la mezcla pesa más y se muestran 4 opciones.
+const rango = pr => pr < 650 ? 0 : pr < 750 ? 1 : 2;
+function elegir(lista, n, peso){
+  const pick = [], resto = lista.slice();
+  while (pick.length < n && resto.length){
+    let mejor = 0, val = -1e9;
+    resto.forEach((x, i) => {
+      const mismos = pick.filter(y => y.p.estilo[0] === x.p.estilo[0]).length + 1.5 * pick.filter(y => rango(y.precio) === rango(x.precio)).length;
+      const v = x.s - peso * mismos;
+      if (v > val){ val = v; mejor = i; }
+    });
+    pick.push(resto.splice(mejor, 1)[0]);
   }
-  document.getElementById("resTitulo").textContent = lista.length > 1 ? "Estas personas encajan contigo." : "Esta persona encaja contigo.";
-  document.getElementById("recs").innerHTML = lista.slice(0, 3).map(x => tarjeta(x.p, x.motivos.length ? "✓ " + x.motivos.join(" · ") : "")).join("");
-  window.__top = lista.slice(0, 3).map(x => x.p.nombre);
+  return pick;
+}
+
+const relajar = {};
+function resultados(){
+  const calcular = () => PSICOLOGOS.map(p => ({p, ...(puntuar(p) || {s: null})})).filter(x => x.s !== null).sort((a, b) => b.s - a.s);
+  const hint = document.getElementById("resHint");
+  let lista = calcular(), aviso = "";
+  if (!lista.length){ relajar.tope = true; lista = calcular(); aviso = "No encontramos a alguien dentro de ese presupuesto; estas son las opciones más cercanas a lo que buscas."; }
+  if (!lista.length){ const g = r.modo; r.modo = "igual"; lista = calcular(); r.modo = g; aviso = "No encontramos a alguien con exactamente esa modalidad, pero estas personas encajan con lo que buscas."; }
+  relajar.tope = false;
+  const flexible = !r.presupuesto || r.presupuesto === "9999";
+  const recs = r.para === "pareja" ? lista.slice(0, 3) : elegir(lista, flexible ? 4 : 3, flexible ? 3 : 1);
+  hint.textContent = aviso || (r.para === "pareja" ? "Para terapia de pareja te recomendamos:"
+    : flexible ? "Te mostramos opciones con distintos enfoques y precios para lo que quieres trabajar. Abre “Conocer más” para leer cada perfil."
+    : "Las elegimos según tus respuestas. Abre “Conocer más” para leer su perfil.");
+  document.getElementById("resTitulo").textContent = recs.length > 1 ? "Estas personas encajan contigo." : "Esta persona encaja contigo.";
+  document.getElementById("recs").innerHTML = recs.map(x => tarjeta(x.p, x.motivos.length ? "✓ " + x.motivos.join(" · ") : "")).join("");
+  window.__top = recs.map(x => x.p.nombre);
 }
 
 /* ===== Envío ===== */

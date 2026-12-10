@@ -69,7 +69,7 @@ window.PSICOLOGOS = [
   },
   {
     id: "mafer", agenda: "https://hub.holaelo.app/agendar/la-deconstrucion-o96qjq/maria-fernanda-gutierrez", nombre: "Mafer Gutiérrez Salazar", titulo: "Psicóloga", cedula: "14991432",
-    enfoque: "Integrativo con base TCC", estilo: ["tcc", "integrativo"],
+    enfoque: "Integrativo con base TCC", estilo: ["integrativo", "tcc"],
     edades: ["adolescentes", "adultos"],
     temas: ["ansiedad", "depresion", "duelo", "trauma", "apego", "familia", "violencia"],
     etiquetas: ["Apego", "Trauma", "Duelo", "Crianza", "Perspectiva de género"],
@@ -79,7 +79,7 @@ window.PSICOLOGOS = [
   },
   {
     id: "fercabrera", agenda: "https://hub.holaelo.app/agendar/la-deconstrucion-o96qjq/maria-fernanda-cabrera", nombre: "María Fernanda Cabrera Peña", titulo: "Psicóloga", cedula: "15694799",
-    enfoque: "Cognitivo conductual y sistémico", estilo: ["tcc", "integrativo"],
+    enfoque: "Cognitivo conductual y sistémico", estilo: ["integrativo", "tcc"],
     edades: ["adolescentes", "adultos", "mayores"],
     temas: ["ansiedad", "depresion", "trauma", "violencia", "familia", "sexualidad", "adicciones", "codependencia"],
     etiquetas: ["Relaciones y familia", "Sexualidad", "Adicciones", "Trauma", "Enfermedades crónicas"],
