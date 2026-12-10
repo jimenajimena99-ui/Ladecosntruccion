@@ -29,16 +29,16 @@
   .fine{font-size:14px;color:var(--soft);margin-top:18px}
   .fine b{color:var(--ink)}
 
-  .art{position:relative;aspect-ratio:1;width:100%;max-width:440px;justify-self:center}
-  .dots{position:absolute;inset:6% 10% 14% 2%;border-radius:50%;background-image:radial-gradient(var(--pop) 32%,transparent 34%);background-size:11px 11px}
-  .art svg{position:absolute;inset:0;width:100%;height:100%}
-  .avatar{position:absolute;left:18%;bottom:-2%;height:96%;width:auto}
-  .globo{position:absolute;right:-4%;top:4%;max-width:200px;background:#fff;border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:12px 16px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:5px 5px 0 var(--pop)}
-  @media (prefers-reduced-motion:no-preference){.avatar{animation:hola 1.2s .3s cubic-bezier(.2,.7,.2,1) both}.globo{animation:hola 1s .9s cubic-bezier(.2,.7,.2,1) both}@keyframes hola{from{opacity:0;transform:translateY(18px)}}}
+  .art{position:relative;align-self:stretch;margin-bottom:-96px;min-height:520px}
+  .dots{position:absolute;width:360px;aspect-ratio:1;right:-30px;bottom:250px;border-radius:50%;background-image:radial-gradient(var(--pop) 32%,transparent 34%);background-size:11px 11px}
+  .art svg{position:absolute;width:420px;height:420px;right:-80px;bottom:220px}
+  .avatar{position:absolute;right:-90px;bottom:0;height:min(88%,600px);width:auto;transform-origin:bottom center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+  .globo{position:absolute;left:0;bottom:470px;z-index:2;max-width:200px;background:#fff;border:2px solid var(--ink);border-radius:20px 20px 4px 20px;padding:12px 16px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:5px 5px 0 var(--pop)}
+  @media (prefers-reduced-motion:no-preference){.avatar{animation:hola 1.2s .3s cubic-bezier(.2,.7,.2,1) both}.globo{animation:hola 1s .9s cubic-bezier(.2,.7,.2,1) both}@keyframes hola{from{opacity:0;transform:translateY(60px)}}}
 
   section{padding:100px 0;position:relative}
 
-  .calma{background:var(--paper)}
+  .calma{background:var(--paper);border-top:2px solid var(--ink);position:relative;z-index:2}
   .calma .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
   .calma p.big{font-family:Newsreader,serif;font-style:italic;font-size:clamp(22px,2.3vw,30px);line-height:1.3}
   .calma ul{list-style:none;display:grid;gap:14px;margin-top:26px}
@@ -107,7 +107,7 @@
   @media (max-width:560px){.bus-grid{grid-template-columns:1fr}.buscador{padding:20px}}
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;padding-top:24px}
-    .art{max-width:300px;order:-1}.globo{right:-8%;font-size:13px;max-width:160px}
+    .art{order:2;min-height:300px;margin:0 -18px -96px}.art svg,.dots{width:230px;height:230px;right:-40px;bottom:110px}.avatar{right:-40px;height:300px}.globo{left:18px;bottom:220px;font-size:13px;max-width:170px}
     .calma .wrap,.pasos,.pilares,.enf-grid,.modal-grid{grid-template-columns:1fr}
     .paso:nth-child(2){transform:rotate(.7deg)}
     section{padding:80px 0}
@@ -149,7 +149,7 @@
     <svg viewBox="0 0 400 400" fill="none" stroke-width="5" style="stroke:var(--main)" aria-hidden="true">
       <circle cx="230" cy="215" r="160"/><circle cx="234" cy="211" r="128"/><circle cx="226" cy="219" r="96" stroke-width="11"/>
     </svg>
-    <img class="avatar" src="assets/jimena.svg" alt="Ilustración de Jimena, directora de La Deconstrucción, saludando">
+    <img class="avatar" src="assets/jimena.webp" alt="Ilustración de Jimena, directora de La Deconstrucción, invitándote a pasar">
     <p class="globo">¡Hola! Soy Jimena. Te ayudo a encontrar con quién empezar.</p>
   </div>
 </header>

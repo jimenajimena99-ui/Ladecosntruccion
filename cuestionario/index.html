@@ -62,17 +62,18 @@
   .intro{text-align:left}
   .intro .big{font-weight:800;font-size:clamp(38px,6vw,60px);line-height:.98;letter-spacing:-.04em;color:var(--main)}
   .intro .big .mark{color:var(--ink)}
-  .intro ul{list-style:none;display:grid;gap:10px;margin:26px 0 32px}
+  .intro ul{list-style:none;display:grid;gap:10px;margin:28px 0 32px}
   .intro li{display:flex;gap:10px;font-size:17px}
   .intro li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--pop);border:2px solid var(--ink);margin-top:6px}
 
-  .intro-top{display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:end}
+  .intro-top{display:grid;grid-template-columns:1fr 230px;gap:20px;align-items:end;border-bottom:2px solid var(--ink);margin:0 -20px;padding:0 20px;overflow:hidden}
+  .intro-top>div:first-child{padding-bottom:28px}
   .guia{position:relative}
-  .guia img{width:100%;display:block}
-  .guia .globo{position:absolute;top:-6px;right:62%;width:180px;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 4px 18px;padding:10px 13px;font-weight:700;font-size:14px;line-height:1.3;box-shadow:4px 4px 0 var(--pop)}
+  .guia img{width:100%;display:block;margin-right:-50px;margin-bottom:-2px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+  .guia .globo{position:absolute;top:8px;right:78%;width:180px;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 4px 18px;padding:10px 13px;font-weight:700;font-size:14px;line-height:1.3;box-shadow:4px 4px 0 var(--pop)}
   .res-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-  .res-top img{width:56px;height:56px;object-fit:cover;object-position:50% 8%;border-radius:50%;border:2px solid var(--ink);background:var(--hi)}
-  @media (max-width:560px){.ops.grid{grid-template-columns:1fr}.intro-top{grid-template-columns:1fr}.guia{order:-1;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px}.guia img{width:84px}.guia .globo{position:static;width:auto;max-width:220px;font-size:13px;border-radius:18px 18px 18px 4px}}
+  .res-top img{width:56px;height:56px;object-fit:cover;object-position:50% 14%;border-radius:50%;border:2px solid var(--ink);background:var(--hi)}
+  @media (max-width:560px){.ops.grid{grid-template-columns:1fr}.intro-top{grid-template-columns:1fr 130px}.guia .globo{display:none}.guia img{margin-right:-40px}}
 </style>
 </head>
 <body>
@@ -93,7 +94,7 @@
     <div class="intro-top">
       <div><span class="kicker">Cuestionario gratis</span>
       <p class="big" style="margin-top:14px">¿Con quién <span class="mark">empiezo</span> terapia?</p></div>
-      <div class="guia"><img src="../assets/jimena.svg" alt="Ilustración de Jimena saludando"><p class="globo">Soy Jimena. Respondes, y yo te digo con quién empezar.</p></div>
+      <div class="guia"><img src="../assets/jimena.webp" alt="Ilustración de Jimena invitándote a empezar"><p class="globo">Soy Jimena. Respondes, y yo te digo con quién empezar.</p></div>
     </div>
     <ul>
       <li>8 preguntas breves, menos de 3 minutos.</li>
@@ -125,7 +126,7 @@
 
   <!-- Resultados -->
   <section class="q res" data-res>
-    <div class="res-top"><img src="../assets/jimena.svg" alt=""><span class="kicker">Tus resultados</span></div>
+    <div class="res-top"><img src="../assets/jimena.webp" alt=""><span class="kicker">Tus resultados</span></div>
     <h1 id="resTitulo">Estas personas encajan contigo.</h1>
     <p class="hint" id="resHint"></p>
     <div class="psis" id="recs"></div>
