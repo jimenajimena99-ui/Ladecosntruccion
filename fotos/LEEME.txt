@@ -1,3 +1,2 @@
-Pon aquí las fotos del equipo en formato .jpg, cuadradas de preferencia, con estos nombres:
-jimena.jpg, camila.jpg, daniel.jpg, anagaby.jpg, karla.jpg, paloma.jpg, mafer.jpg, fercabrera.jpg, sofia.jpg
+Fotos del equipo en .webp con el id de cada quien (jimena, camila, daniel, anagaby, karla, paloma, mafer, fercabrera, sofia).
 Si falta alguna, la tarjeta muestra las iniciales.

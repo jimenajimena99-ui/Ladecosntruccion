@@ -32,15 +32,16 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;heig
 
 /* Tarjetas de psicólogos */
 .psis{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
-.psi{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:24px;padding:24px;background:#fff;box-shadow:6px 6px 0 var(--paper);transition:box-shadow .25s,transform .25s}
+.psi{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:24px;background:#fff;box-shadow:6px 6px 0 var(--paper);transition:box-shadow .25s,transform .25s;overflow:hidden}
 .psi:hover{box-shadow:8px 8px 0 var(--pop);transform:translate(-2px,-2px)}
-.psi-top{display:flex;gap:14px;align-items:center}
-.ava{flex:none;width:68px;height:68px;border-radius:50%;background:var(--hi);border:2px solid var(--ink);position:relative;overflow:hidden;display:grid;place-items:center}
-.ava::before{content:attr(data-i);font-weight:800;font-size:24px;letter-spacing:-.03em}
-.psi:nth-child(3n+2) .ava{background:var(--pop)}
-.psi:nth-child(3n) .ava{background:#bfe6e3}
-.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.psi h3{font-weight:800;font-size:21px;line-height:1.1;letter-spacing:-.02em}
+.psi-body{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
+.foto{position:relative;aspect-ratio:5/4;background:var(--hi);border-bottom:2px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.foto::before{content:attr(data-i);font-weight:800;font-size:64px;letter-spacing:-.04em;opacity:.5}
+.foto::after{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(16,54,56,.18);bottom:-30%;left:11%}
+.psi:nth-child(3n+2) .foto{background:var(--pop)}
+.psi:nth-child(3n) .foto{background:#bfe6e3}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;z-index:1}
+.psi h3{font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.02em}
 .cred{font-size:13px;color:var(--soft);margin-top:4px}
 .nota{margin-top:14px;font-size:14px;background:#e9f6f5;border-radius:12px;padding:8px 12px;color:var(--ink)}
 .enf-l{margin-top:16px;font-size:14px;color:var(--soft)}
@@ -62,8 +63,6 @@ details+.psi-foot{margin-top:18px}
 .modo{font-size:13px;font-weight:600;color:var(--soft)}
 .agendar{display:block;text-align:center;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 16px;transition:background .2s}
 .agendar:hover{background:var(--main)}
-.elo-tip{font-size:12px;color:var(--soft);margin-top:8px;text-align:center;line-height:1.4}
-.elo-tip b{color:var(--ink);font-weight:600}
 
 footer{border-top:2px solid var(--ink);padding:28px 0 96px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;font-size:14px}

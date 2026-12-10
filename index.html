@@ -32,6 +32,9 @@
   .art{position:relative;aspect-ratio:1;width:100%;max-width:440px;justify-self:center}
   .dots{position:absolute;inset:6% 10% 14% 2%;border-radius:50%;background-image:radial-gradient(var(--pop) 32%,transparent 34%);background-size:11px 11px}
   .art svg{position:absolute;inset:0;width:100%;height:100%}
+  .avatar{position:absolute;left:18%;bottom:-2%;height:96%;width:auto}
+  .globo{position:absolute;right:-4%;top:4%;max-width:200px;background:#fff;border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:12px 16px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:5px 5px 0 var(--pop)}
+  @media (prefers-reduced-motion:no-preference){.avatar{animation:hola 1.2s .3s cubic-bezier(.2,.7,.2,1) both}.globo{animation:hola 1s .9s cubic-bezier(.2,.7,.2,1) both}@keyframes hola{from{opacity:0;transform:translateY(18px)}}}
 
   section{padding:100px 0;position:relative}
 
@@ -53,10 +56,19 @@
   .center{text-align:center;margin-top:64px}
 
   .equipo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-  .filtros{display:flex;gap:8px;flex-wrap:wrap}
-  .filtros button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
-  .filtros button[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .psi.oculto{display:none}
+  .buscador{border:2px solid var(--ink);border-radius:26px;background:#fff;padding:24px 26px;margin-bottom:34px;box-shadow:8px 8px 0 var(--hi)}
+  .bus-t{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:16px}
+  .bus-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:16px;align-items:end}
+  .buscador label{display:grid;gap:7px;font-weight:700;font-size:14px}
+  .buscador select{font:inherit;font-size:16px;font-weight:500;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:12px 40px 12px 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23103638' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;min-height:50px;width:100%}
+  .buscador select:focus,.buscador input:focus{outline:3px solid var(--pop);outline-offset:1px}
+  .buscador output{font-weight:800;color:var(--main);margin-left:6px}
+  .buscador input[type=range]{width:100%;accent-color:var(--main);height:50px}
+  .bus-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:2px dashed rgba(16,54,56,.2);font-size:15px}
+  .bus-pie b{font-weight:800;color:var(--main)}
+  .limpiar{background:none;border:0;font-weight:700;text-decoration:underline;color:var(--soft)}
+  .vacio{border:2px dashed var(--ink);border-radius:22px;padding:28px;text-align:center;background:#fff}
+  .vacio p{max-width:56ch;margin:0 auto 16px}
   .elo-how{margin-top:36px;font-size:15px;color:var(--soft);max-width:70ch}
 
   .confia{background:var(--deep);color:#fff}
@@ -91,9 +103,11 @@
   .close blockquote b{font-family:"Bricolage Grotesque",sans-serif;font-style:normal;font-weight:800;color:var(--main);letter-spacing:-.02em}
   .close .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 
+  @media (max-width:1000px){.bus-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.bus-grid{grid-template-columns:1fr}.buscador{padding:20px}}
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;padding-top:24px}
-    .art{max-width:260px;order:-1}
+    .art{max-width:300px;order:-1}.globo{right:-8%;font-size:13px;max-width:160px}
     .calma .wrap,.pasos,.pilares,.enf-grid,.modal-grid{grid-template-columns:1fr}
     .paso:nth-child(2){transform:rotate(.7deg)}
     section{padding:80px 0}
@@ -110,7 +124,7 @@
   <a class="brand" href="./">La Deconstrucción <i>terapia</i></a>
   <div class="links"><a href="#como">Cómo funciona</a><a href="#equipo">Psicólogos</a><a href="#enfoques">Enfoques</a><a href="#preguntas">Preguntas</a></div>
   <div style="display:flex;gap:10px">
-    <a class="pill" href="#equipo">Ver psicólogos</a>
+    <a class="pill" href="#equipo">Buscar psicólogo</a>
     <a class="pill solid" href="cuestionario/">Empezar →</a>
   </div>
 </div></nav>
@@ -130,12 +144,13 @@
       <p class="fine"><b>Cuestionario gratis de 8 preguntas</b> · menos de 3 minutos · te recomendamos con quién empezar</p>
     </div>
   </div>
-  <div class="art" aria-hidden="true">
-    <div class="dots"></div>
-    <svg viewBox="0 0 400 400" fill="none" stroke-width="5" style="stroke:var(--main)">
-      <circle cx="230" cy="215" r="160"/><circle cx="234" cy="211" r="128"/>
-      <circle cx="226" cy="219" r="96" stroke-width="11"/><circle cx="231" cy="213" r="64"/><circle cx="229" cy="216" r="30"/>
+  <div class="art">
+    <div class="dots" aria-hidden="true"></div>
+    <svg viewBox="0 0 400 400" fill="none" stroke-width="5" style="stroke:var(--main)" aria-hidden="true">
+      <circle cx="230" cy="215" r="160"/><circle cx="234" cy="211" r="128"/><circle cx="226" cy="219" r="96" stroke-width="11"/>
     </svg>
+    <img class="avatar" src="assets/jimena.svg" alt="Ilustración de Jimena, directora de La Deconstrucción, saludando">
+    <p class="globo">¡Hola! Soy Jimena. Te ayudo a encontrar con quién empezar.</p>
   </div>
 </header>
 
@@ -177,15 +192,27 @@
         <span class="kicker">Nuestro equipo</span>
         <h2>Conoce a quien <span class="serif accent">te va a escuchar.</span></h2>
       </div>
-      <div class="filtros" role="group" aria-label="Filtrar">
-        <button aria-pressed="true" data-f="todos">Todos</button>
-        <button aria-pressed="false" data-f="linea">En línea</button>
-        <button aria-pressed="false" data-f="presencial">Presencial</button>
-        <button aria-pressed="false" data-f="pareja">Pareja</button>
-      </div>
     </div>
+    <form class="buscador" id="buscador" onsubmit="return false">
+      <p class="bus-t">Buscador de psicólogo</p>
+      <div class="bus-grid">
+        <label>¿Qué quieres trabajar?
+          <select id="fTema"><option value="">Cualquier tema</option></select></label>
+        <label>¿Para quién?
+          <select id="fPara"><option value="">Cualquier edad</option><option value="adolescentes">Adolescente</option><option value="adultos">Adulto</option><option value="mayores">Adulto mayor</option><option value="pareja">Pareja</option></select></label>
+        <label>Modalidad
+          <select id="fModo"><option value="">En línea o presencial</option><option value="linea">En línea</option><option value="presencial">Presencial</option></select></label>
+        <label>Presupuesto por sesión <output id="fMaxTxt">Sin límite</output>
+          <input type="range" id="fMax" min="580" max="1300" step="20" value="1300"></label>
+      </div>
+      <div class="bus-pie"><p id="cuenta" role="status"></p><button type="reset" class="limpiar">Limpiar filtros</button></div>
+    </form>
     <div class="psis" id="psis"></div>
-    <p class="elo-how">Al dar clic en “Agendar” se abre nuestra agenda. Ahí elige el servicio con el nombre de tu psicóloga o psicólogo, la modalidad y el horario. ¿Dudas? <a href="https://wa.me/message/FCKBBMJKQZRLE1" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+    <div class="vacio" id="vacio" hidden>
+      <p><b>No encontramos a alguien con esos filtros.</b> Prueba subir el presupuesto o cambiar la modalidad, o escríbenos y te ayudamos a encontrar opción.</p>
+      <a class="pill" href="https://wa.me/message/FCKBBMJKQZRLE1" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <p class="elo-how">“Agendar” te lleva directo a su agenda: eliges modalidad, día y hora. ¿Dudas? <a href="https://wa.me/message/FCKBBMJKQZRLE1" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
   </div>
 </section>
 
@@ -261,7 +288,7 @@
       <details><summary>¿Cómo sé con quién empezar?</summary><p>Responde el cuestionario: con tus respuestas te recomendamos a las personas del equipo que mejor encajan con lo que buscas. También puedes revisar los perfiles y elegir directamente.</p></details>
       <details><summary>¿Cuánto cuesta una sesión?</summary><p>Depende de la psicóloga o psicólogo y de la modalidad: individual desde $580 MXN y pareja $1,280 MXN. El precio de cada quien aparece en su perfil y en la agenda antes de reservar.</p></details>
       <details><summary>¿Cuánto dura cada sesión?</summary><p>Entre 50 y 60 minutos, según la profesional. Lo ves en cada perfil.</p></details>
-      <details><summary>¿Cómo agendo?</summary><p>Da clic en “Agendar” en el perfil que elijas. Se abre nuestra agenda: elige el servicio con su nombre, la modalidad, el día y la hora.</p></details>
+      <details><summary>¿Cómo agendo?</summary><p>Da clic en “Agendar” en el perfil que elijas. Se abre su agenda personal: eliges modalidad, día y hora, y listo.</p></details>
       <details><summary>¿Tengo que comprometerme a muchas sesiones?</summary><p>No. Agendas sesión por sesión. Tu psicóloga o psicólogo te dirá cómo suele avanzar un proceso como el tuyo.</p></details>
       <details><summary>¿Atienden adolescentes?</summary><p>Sí. Varias personas del equipo atienden adolescentes; en el cuestionario puedes indicar que la terapia es para tu hija o hijo.</p></details>
       <details><summary>¿Qué pasa si no me siento a gusto?</summary><p>Es completamente válido. Escríbenos por WhatsApp y te ayudamos a encontrar a alguien más del equipo.</p></details>
@@ -295,14 +322,44 @@
 
 <script src="assets/psicologos.js"></script>
 <script>
+  {
   const cont = document.getElementById("psis");
-  cont.innerHTML = PSICOLOGOS.map(p => tarjeta(p)).join("");
+  const $ = id => document.getElementById(id);
+  $("fTema").insertAdjacentHTML("beforeend", TEMAS.map(([v, l]) => `<option value="${v}">${l}</option>`).join(""));
 
-  document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    const f = b.dataset.f;
-    cont.querySelectorAll(".psi").forEach(c => c.classList.toggle("oculto", f !== "todos" && !c.dataset.modos.split(" ").includes(f)));
-  }));
+  // Precio que pagaría según lo elegido
+  function precio(p, para, modo){
+    if (para === "pareja") return p.precioPareja;
+    if (modo) return p.modalidades[modo];
+    return desde(p);
+  }
+  function filtrar(){
+    const tema = $("fTema").value, para = $("fPara").value, modo = $("fModo").value, max = +$("fMax").value;
+    $("fMaxTxt").textContent = max >= 1300 ? "Sin límite" : "Hasta $" + max;
+    const lista = PSICOLOGOS.map(p => {
+      if (tema === "pareja" || para === "pareja"){ if (!p.pareja) return null; }
+      else if (tema && !p.temas.includes(tema)) return null;
+      if (para && para !== "pareja"){
+        const ok = para === "adolescentes" ? p.edades.some(e => e.startsWith("adolescentes")) : p.edades.includes(para);
+        if (!ok) return null;
+      }
+      if (modo && !p.modalidades[modo]) return null;
+      const pr = precio(p, para === "pareja" || tema === "pareja" ? "pareja" : "", modo);
+      if (max < 1300 && pr > max) return null;
+      return {p, pr};
+    }).filter(Boolean);
+    const filtros = tema || para || modo || max < 1300;
+    if (filtros) lista.sort((a, b) => a.pr - b.pr);
+    cont.innerHTML = lista.map(x => tarjeta(x.p)).join("");
+    $("vacio").hidden = lista.length > 0;
+    $("cuenta").innerHTML = filtros
+      ? `<b>${lista.length}</b> ${lista.length === 1 ? "psicóloga/o disponible" : "psicólogas/os disponibles"} con lo que buscas`
+      : `<b>${PSICOLOGOS.length}</b> psicólogas y psicólogos en el equipo`;
+  }
+  $("buscador").addEventListener("input", filtrar);
+  $("buscador").addEventListener("reset", () => setTimeout(filtrar));
+  filtrar();
+  }
 
   const nav = document.querySelector("nav.top");
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), {passive:true});
