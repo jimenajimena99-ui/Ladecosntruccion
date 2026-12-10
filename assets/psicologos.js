@@ -73,7 +73,7 @@ window.PSICOLOGOS = [
     edades: ["adolescentes", "adultos"],
     temas: ["ansiedad", "depresion", "duelo", "trauma", "apego", "familia", "violencia"],
     etiquetas: ["Apego", "Trauma", "Duelo", "Crianza", "Perspectiva de género"],
-    modalidades: { linea: 696, presencial: 812 }, lugares: ["narvarte"], duracion: 50,
+    modalidades: { linea: 700, presencial: 800 }, lugares: ["narvarte"], duracion: 50,
     elo: ["Terapia TCC Mafer- en linea", "Terapia TCC Mafer Narvarte - Presencial"],
     bio: "Adapta cada proceso a lo que necesitas, con herramientas basadas en evidencia para identificar y cambiar patrones que generan malestar. Tiene experiencia en pruebas psicométricas."
   },
