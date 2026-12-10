@@ -4,117 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Deconstrucción · Terapia psicológica</title>
-<meta name="description" content="Un espacio sincero para mirar tus heridas de frente y empezar tu reconstrucción. Terapia en línea, presencial y de pareja.">
+<meta name="description" content="Psicólogas y psicólogos con cédula, en línea y presencial. Responde un cuestionario de 3 minutos y te recomendamos con quién empezar.">
+<meta property="og:title" content="La Deconstrucción · Terapia psicológica">
+<meta property="og:description" content="Un espacio sincero. Responde 8 preguntas y encuentra a tu psicóloga o psicólogo.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
 <style>
-  /* main = color protagonista (título, botón) · pop = figuras y sombras · hi = resaltador · deep = sección oscura */
-  :root{--bg:#ffffff;--ink:#103638;--soft:#587274;--main:#0e9696;--pop:#ffc23d;--hi:#ffc6dc;--deep:#0f3436}
-
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
-  /* Grano de papel, muy sutil */
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .13 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  a{color:inherit}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;position:relative}
-  .serif{font-family:Newsreader,serif;font-style:italic;font-weight:400}
-  .accent{color:var(--main)}
-  .mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);padding:0 .06em}
-
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
-  .brand{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
-  .brand i{font-family:Newsreader,serif;font-weight:500;color:var(--main)}
-  .pill{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;border:2px solid var(--ink);border-radius:999px;padding:9px 18px;font-size:15px;transition:background .25s,color .25s}
-  .pill:hover{background:var(--ink);color:var(--bg)}
-
-  .hero{min-height:calc(100svh - 84px);display:grid;grid-template-columns:1.25fr .9fr;align-items:center;gap:32px;padding-top:24px;padding-bottom:80px}
-  h1{font-weight:800;font-size:clamp(60px,9.6vw,150px);line-height:.92;letter-spacing:-.045em;color:var(--main)}
-  h1 .line{display:block;overflow:hidden;padding-bottom:.04em}
-  h1 .line>span{display:inline-block}
+  .hero{display:grid;grid-template-columns:1.2fr .85fr;align-items:center;gap:40px;padding-top:56px;padding-bottom:96px}
+  .welcome{font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;display:inline-block;margin-bottom:22px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px}
+  h1{font-weight:800;font-size:clamp(46px,6.6vw,96px);line-height:.95;letter-spacing:-.045em;color:var(--main)}
   h1 .mark{color:var(--ink)}
-  .hero .lede{font-size:clamp(21px,2.1vw,28px);line-height:1.3;max-width:28ch;margin-top:32px}
-  .hero .welcome{font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;display:inline-block;margin-bottom:22px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px}
-  .cta{display:inline-flex;align-items:center;gap:12px;background:var(--main);color:#fff;font-weight:800;font-size:20px;text-decoration:none;padding:18px 32px;border-radius:999px;margin-top:40px;box-shadow:5px 5px 0 var(--pop);transition:transform .25s,box-shadow .25s}
-  .cta:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pop)}
+  .lede{font-size:clamp(20px,1.9vw,25px);line-height:1.32;max-width:32ch;margin-top:26px}
+  .pick{margin-top:36px}
+  .pick p{font-weight:700;font-size:16px;margin-bottom:12px}
+  .pick-row{display:flex;flex-wrap:wrap;gap:12px}
+  .opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;border:2px solid var(--ink);border-radius:18px;padding:14px 20px;min-width:150px;background:#fff;transition:transform .2s,box-shadow .2s}
+  .opt b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .opt span{font-size:13px;color:var(--soft)}
+  .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pop)}
+  .opt:nth-child(2):hover{box-shadow:6px 6px 0 var(--hi)}
+  .fine{font-size:14px;color:var(--soft);margin-top:18px}
+  .fine b{color:var(--ink)}
 
-  .art{position:relative;aspect-ratio:1;width:100%;max-width:480px;justify-self:center}
-  .dots{position:absolute;inset:6% 10% 14% 2%;border-radius:50%;
-    background-image:radial-gradient(var(--pop) 32%,transparent 34%);background-size:11px 11px}
+  .art{position:relative;aspect-ratio:1;width:100%;max-width:440px;justify-self:center}
+  .dots{position:absolute;inset:6% 10% 14% 2%;border-radius:50%;background-image:radial-gradient(var(--pop) 32%,transparent 34%);background-size:11px 11px}
   .art svg{position:absolute;inset:0;width:100%;height:100%}
 
-  section{padding:110px 0;position:relative}
-  .kicker{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-  h2{font-weight:800;font-size:clamp(40px,5.6vw,76px);line-height:.95;letter-spacing:-.035em;margin-top:12px;max-width:14ch}
-  h2 .serif{font-weight:400;letter-spacing:-.01em}
+  section{padding:100px 0;position:relative}
 
-  .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
-  .ticket{position:relative;border:2px solid var(--ink);border-radius:26px;padding:34px 30px 30px;background:var(--bg)}
-  .ticket:nth-child(1){transform:rotate(-1.2deg);box-shadow:8px 8px 0 var(--pop)}
-  .ticket:nth-child(2){transform:rotate(.8deg) translateY(18px);box-shadow:8px 8px 0 var(--hi)}
-  .ticket:nth-child(3){transform:rotate(-.5deg);box-shadow:8px 8px 0 var(--pop)}
-  .ticket h3{font-weight:800;font-size:38px;letter-spacing:-.03em;line-height:1}
-  .ticket .when{font-family:Newsreader,serif;font-style:italic;font-size:20px;margin:14px 0 18px;color:var(--soft)}
-  .ticket .perf{border-top:2px dashed var(--ink);margin:0 -30px 18px;opacity:.4}
-  .ticket ul{list-style:none;display:grid;gap:6px}
-  .ticket li::before{content:"● ";color:var(--main);font-size:12px}
-  .ticket .lbl{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;display:block}
+  .calma{background:var(--paper)}
+  .calma .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .calma p.big{font-family:Newsreader,serif;font-style:italic;font-size:clamp(22px,2.3vw,30px);line-height:1.3}
+  .calma ul{list-style:none;display:grid;gap:14px;margin-top:26px}
+  .calma li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+  .calma li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--pop);border:2px solid var(--ink);margin-top:5px}
 
-  .enf{background:var(--deep);color:#fff}
-  .enf .kicker{color:rgba(255,255,255,.6)}
-  .enf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
-  .enf-item svg{width:100%;max-width:220px;aspect-ratio:1;display:block;margin-bottom:26px}
-  .enf-item .part{font-family:Newsreader,serif;font-style:italic;font-size:22px;color:var(--pop)}
-  .enf-item h3{font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1;margin:4px 0 18px}
-  .enf-item ul{list-style:none;display:grid;gap:12px;color:rgba(255,255,255,.75);font-size:16px}
-  .enf-item strong{color:#fff;font-weight:600}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+  .paso{position:relative;border:2px solid var(--ink);border-radius:26px;padding:30px 28px 28px}
+  .paso:nth-child(1){transform:rotate(-1deg);box-shadow:8px 8px 0 var(--pop)}
+  .paso:nth-child(2){transform:rotate(.7deg) translateY(16px);box-shadow:8px 8px 0 var(--hi)}
+  .paso:nth-child(3){transform:rotate(-.4deg);box-shadow:8px 8px 0 var(--pop)}
+  .paso .n{font-family:Newsreader,serif;font-style:italic;font-size:56px;line-height:1;color:var(--main)}
+  .paso h3{font-weight:800;font-size:30px;letter-spacing:-.03em;margin:8px 0 10px}
+  .paso p{color:var(--soft)}
+  .center{text-align:center;margin-top:64px}
 
-  .close{text-align:center;padding:130px 0 120px}
-  .close .rings{width:min(300px,70vw);margin:0 auto 40px;display:block}
-  .close blockquote{font-family:Newsreader,serif;font-style:italic;font-size:clamp(28px,3.6vw,48px);line-height:1.18;max-width:22ch;margin:0 auto}
+  .equipo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap}
+  .filtros button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+  .filtros button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .psi.oculto{display:none}
+  .elo-how{margin-top:36px;font-size:15px;color:var(--soft);max-width:70ch}
+
+  .confia{background:var(--deep);color:#fff}
+  .confia .kicker{color:rgba(255,255,255,.6)}
+  .pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+  .pilar svg{width:64px;height:64px;margin-bottom:18px}
+  .pilar h3{font-weight:800;font-size:28px;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px}
+  .pilar p{color:rgba(255,255,255,.75)}
+
+  .enf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+  .enf-item svg{width:100%;max-width:180px;aspect-ratio:1;display:block;margin-bottom:22px}
+  .enf-item .part{font-family:Newsreader,serif;font-style:italic;font-size:21px;color:var(--main)}
+  .enf-item h3{font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1;margin:4px 0 14px}
+  .enf-item p{color:var(--soft)}
+
+  .modal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .mod{border-top:3px solid var(--ink);padding-top:18px}
+  .mod h3{font-weight:800;font-size:26px;letter-spacing:-.02em}
+  .mod p{color:var(--soft);margin-top:6px}
+
+  .faq{max-width:820px}
+  .faq details{border-top:2px solid var(--ink);padding:20px 0;margin:0;font-size:17px}
+  .faq details:last-child{border-bottom:2px solid var(--ink)}
+  .faq summary{color:var(--ink);font-size:20px;display:flex;justify-content:space-between;gap:20px}
+  .faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--main)}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{color:var(--soft);max-width:65ch}
+
+  .close{text-align:center;padding:120px 0 110px;background:var(--paper)}
+  .close .rings{width:min(240px,60vw);margin:0 auto 36px;display:block}
+  .close blockquote{font-family:Newsreader,serif;font-style:italic;font-size:clamp(28px,3.4vw,46px);line-height:1.18;max-width:22ch;margin:0 auto}
   .close blockquote b{font-family:"Bricolage Grotesque",sans-serif;font-style:normal;font-weight:800;color:var(--main);letter-spacing:-.02em}
-  .close p{max-width:50ch;margin:28px auto 0;color:var(--soft);font-size:18px}
-
-  footer{border-top:2px solid var(--ink);padding:28px 0 96px}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;font-size:14px}
-
-  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--pop);transition:transform .25s}
-  .wa:hover{transform:rotate(-8deg) scale(1.05)}
+  .close .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 
   @media (max-width:900px){
-    .hero{grid-template-columns:1fr;padding-top:8px}
-    .art{max-width:320px;order:-1}
-    .tickets,.enf-grid{grid-template-columns:1fr}
-    .ticket:nth-child(2){transform:rotate(.8deg)}
-    .enf-item svg{max-width:160px}
-    section{padding:84px 0}
+    .hero{grid-template-columns:1fr;padding-top:24px}
+    .art{max-width:260px;order:-1}
+    .calma .wrap,.pasos,.pilares,.enf-grid,.modal-grid{grid-template-columns:1fr}
+    .paso:nth-child(2){transform:rotate(.7deg)}
+    section{padding:80px 0}
   }
   @media (max-width:520px){
-    .wrap{padding-left:16px;padding-right:16px}
-    nav .pill{display:none}
-    .cta{width:100%;justify-content:center}
-    .art{max-width:240px}
+    .opt{flex:1 1 100%}
+    nav.top .pill:not(.solid){display:none}
   }
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="brand" href="#">La Deconstrucción <i>terapia</i></a>
-  <a class="pill" href="https://ladeconstruccion.site.agendapro.com/mx/sucursal/534388" target="_blank" rel="noopener">Agenda tu cita →</a>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="./">La Deconstrucción <i>terapia</i></a>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#equipo">Psicólogos</a><a href="#enfoques">Enfoques</a><a href="#preguntas">Preguntas</a></div>
+  <div style="display:flex;gap:10px">
+    <a class="pill" href="#equipo">Ver psicólogos</a>
+    <a class="pill solid" href="cuestionario/">Empezar →</a>
+  </div>
 </div></nav>
 
 <header class="wrap hero">
   <div>
     <span class="welcome">Bienvenido</span>
-    <h1>
-      <span class="line"><span>Un espacio</span></span>
-      <span class="line"><span><span class="mark">sincero.</span></span></span>
-    </h1>
-    <p class="lede serif">Aquí no venimos a tapar heridas, sino a mirarlas de frente y dejar que se conviertan en el punto de partida de tu <span class="accent">reconstrucción</span>.</p>
-    <a class="cta" href="https://ladeconstruccion.site.agendapro.com/mx/sucursal/534388" target="_blank" rel="noopener">Agenda aquí →</a>
+    <h1>Un espacio <span class="mark">sincero</span> para entender lo que te pasa.</h1>
+    <p class="lede serif">Psicólogas y psicólogos con cédula, en línea o presencial. Aquí no tapamos heridas: las miramos de frente para empezar tu <span class="accent">reconstrucción</span>.</p>
+    <div class="pick">
+      <p>¿Qué tipo de terapia buscas?</p>
+      <div class="pick-row">
+        <a class="opt" href="cuestionario/?para=yo"><b>Individual</b><span>Desde $580</span></a>
+        <a class="opt" href="cuestionario/?para=pareja"><b>Pareja</b><span>Desde $1,280</span></a>
+        <a class="opt" href="cuestionario/?para=adolescente"><b>Adolescentes</b><span>Desde $580</span></a>
+      </div>
+      <p class="fine"><b>Cuestionario gratis de 8 preguntas</b> · menos de 3 minutos · te recomendamos con quién empezar</p>
+    </div>
   </div>
   <div class="art" aria-hidden="true">
     <div class="dots"></div>
@@ -125,79 +139,133 @@
   </div>
 </header>
 
-<section id="modalidades">
+<section class="calma">
   <div class="wrap">
-    <span class="kicker">Tipos de terapia</span>
-    <h2>¿Cómo quieres <span class="serif accent">venir?</span></h2>
-    <div class="tickets">
-      <article class="ticket">
-        <h3>En línea</h3>
-        <p class="when">Todos los días, 8 a 21 h · CDMX</p>
-        <div class="perf"></div>
-        <p>Desde tu casa, tu coche o donde te sientas segura, seguro.</p>
+    <div>
+      <span class="kicker">Para cuando algo no se acomoda</span>
+      <h2>No hace falta <span class="serif accent">tocar fondo</span> para empezar.</h2>
+    </div>
+    <div>
+      <p class="big">A veces por fuera todo funciona, pero por dentro algo pesa. La terapia también es para eso: para ponerle nombre antes de que crezca.</p>
+      <ul>
+        <li>Te cuesta dormir, concentrarte o disfrutar lo que antes te gustaba.</li>
+        <li>Repites patrones en tus relaciones y no sabes de dónde vienen.</li>
+        <li>Estás atravesando una pérdida, un cambio o una decisión grande.</li>
+        <li>Simplemente quieres conocerte mejor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <span class="kicker">Cómo funciona</span>
+    <h2>Tres escalones <span class="serif accent">y</span> listo.</h2>
+    <div class="pasos">
+      <article class="paso"><span class="n">01</span><h3>Responde</h3><p>Ocho preguntas breves sobre lo que te gustaría trabajar, cómo prefieres tomar terapia y tu presupuesto.</p></article>
+      <article class="paso"><span class="n">02</span><h3>Elige</h3><p>Te mostramos a las y los psicólogos que mejor encajan contigo. Conoce su enfoque y lo que atienden.</p></article>
+      <article class="paso"><span class="n">03</span><h3>Agenda</h3><p>Reserva tu sesión directo en nuestra agenda, en el día y la hora que te acomoden.</p></article>
+    </div>
+    <div class="center"><a class="cta" href="cuestionario/">Empezar el cuestionario →</a></div>
+  </div>
+</section>
+
+<section id="equipo" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="equipo-head">
+      <div>
+        <span class="kicker">Nuestro equipo</span>
+        <h2>Conoce a quien <span class="serif accent">te va a escuchar.</span></h2>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar">
+        <button aria-pressed="true" data-f="todos">Todos</button>
+        <button aria-pressed="false" data-f="linea">En línea</button>
+        <button aria-pressed="false" data-f="presencial">Presencial</button>
+        <button aria-pressed="false" data-f="pareja">Pareja</button>
+      </div>
+    </div>
+    <div class="psis" id="psis"></div>
+    <p class="elo-how">Al dar clic en “Agendar” se abre nuestra agenda. Ahí elige el servicio con el nombre de tu psicóloga o psicólogo, la modalidad y el horario. ¿Dudas? <a href="https://wa.me/message/FCKBBMJKQZRLE1" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </div>
+</section>
+
+<section class="confia">
+  <div class="wrap">
+    <span class="kicker">Por qué confiar</span>
+    <h2>Cuidamos el espacio <span class="serif">tanto como tú.</span></h2>
+    <div class="pilares">
+      <article class="pilar">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4" style="stroke:var(--pop)"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3>Profesionales con cédula</h3><p>Todo el equipo cuenta con cédula profesional y formación clínica. La puedes ver en cada perfil.</p>
       </article>
-      <article class="ticket">
-        <h3>Presencial</h3>
-        <p class="when">Todos los días, 8 a 21 h · CDMX</p>
-        <div class="perf"></div>
-        <span class="lbl">Ubicaciones</span>
-        <ul><li>CDMX: Del Valle, Narvarte, Pedregal</li><li>Texcoco</li><li>Irapuato</li></ul>
+      <article class="pilar">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4" style="stroke:var(--hi)"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="8"/></svg>
+        <h3>Procesos claros</h3><p>Conoces el precio y la duración antes de agendar. Sin paquetes forzosos: vas a tu ritmo.</p>
       </article>
-      <article class="ticket">
-        <h3>De pareja</h3>
-        <p class="when">Todos los días, 8 a 21 h · CDMX</p>
-        <div class="perf"></div>
-        <p>Terapia virtual y presencial en Irapuato.</p>
+      <article class="pilar">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4" style="stroke:var(--pop)"><rect x="14" y="28" width="36" height="28" rx="6"/><path d="M22 28v-8a10 10 0 0 1 20 0v8"/></svg>
+        <h3>Confidencialidad</h3><p>Lo que compartes en sesión se queda en sesión, bajo el código ético de la psicología.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="enf" id="enfoques">
+<section id="enfoques">
   <div class="wrap">
     <span class="kicker">Enfoques</span>
-    <h2>Raíz, copa <span class="serif">y</span> tronco.</h2>
+    <h2>Raíz, copa <span class="serif accent">y</span> tronco.</h2>
     <div class="enf-grid">
       <article class="enf-item">
         <svg viewBox="0 0 220 220" fill="none" stroke-linecap="round">
           <circle cx="120" cy="70" r="46" style="fill:var(--pop)"/>
-          <g stroke-width="7" style="stroke:var(--hi)"><path d="M104 20v70M104 90c-14 24-44 34-58 76M104 90c4 34-8 64-22 106M104 90c14 28 42 44 52 86M104 90c24 14 60 20 84 46"/></g>
+          <g stroke-width="7" style="stroke:var(--main)"><path d="M104 20v70M104 90c-14 24-44 34-58 76M104 90c4 34-8 64-22 106M104 90c14 28 42 44 52 86M104 90c24 14 60 20 84 46"/></g>
         </svg>
         <span class="part">las raíces</span>
         <h3>Psicoanálisis</h3>
-        <ul>
-          <li>Busca lo que está <strong>enterrado y oculto</strong>: experiencias tempranas, deseos y <strong>conflictos inconscientes</strong>.</li>
-          <li>Hace consciente lo inconsciente: lo que no vemos sigue influyendo en cómo crecemos.</li>
-          <li>Ayuda a <strong>comprender el origen</strong> de patrones repetitivos que parecen no tener explicación.</li>
-        </ul>
+        <p>Busca lo enterrado: experiencias tempranas y conflictos inconscientes que explican patrones que se repiten.</p>
       </article>
       <article class="enf-item">
         <svg viewBox="0 0 220 220" fill="none">
           <circle cx="96" cy="92" r="64" style="fill:var(--pop)"/>
           <circle cx="138" cy="108" r="54" style="fill:var(--hi)"/>
-          <path d="M112 150v60" stroke-width="8" stroke-linecap="round" style="stroke:var(--hi)"/>
+          <path d="M112 150v60" stroke-width="8" stroke-linecap="round" style="stroke:var(--main)"/>
         </svg>
         <span class="part">la copa</span>
         <h3>Humanista</h3>
-        <ul>
-          <li>Toma distancia para <strong>observar</strong> el árbol completo: su <strong>potencial</strong>, su forma única, hacia dónde quiere crecer.</li>
-          <li>Se <strong>enfoca</strong> en lo que la persona necesita para florecer y ser su mejor versión.</li>
-          <li><strong>Busca sentido</strong> y propósito: qué hace que esa vida valga la pena vivirse.</li>
-        </ul>
+        <p>Mira el árbol completo: tu potencial, tu forma única y lo que necesitas para florecer y encontrar sentido.</p>
       </article>
       <article class="enf-item">
         <svg viewBox="0 0 220 220" fill="none" stroke-width="6">
           <g style="stroke:var(--hi)"><circle cx="110" cy="110" r="90"/><circle cx="110" cy="110" r="62"/><circle cx="110" cy="110" r="34"/></g>
-          <g style="stroke:var(--pop)"><circle cx="110" cy="110" r="76"/><circle cx="110" cy="110" r="48" stroke-width="12"/><circle cx="110" cy="110" r="18"/></g>
+          <g style="stroke:var(--main)"><circle cx="110" cy="110" r="76"/><circle cx="110" cy="110" r="48" stroke-width="12"/><circle cx="110" cy="110" r="18"/></g>
         </svg>
         <span class="part">el tronco</span>
         <h3>Cognitivo conductual</h3>
-        <ul>
-          <li><strong>Observa la estructura interna</strong>: patrones de pensamiento, cómo se percibe la persona y cómo actúa.</li>
-          <li>Identifica <strong>pensamientos y comportamientos</strong> que generan malestar.</li>
-          <li>Genera <strong>estrategias prácticas</strong> para cambiarlos y vivir con más paz en el presente.</li>
-        </ul>
+        <p>Observa la estructura: pensamientos y conductas que generan malestar, y estrategias prácticas para cambiarlos.</p>
       </article>
+    </div>
+
+    <div class="modal-grid">
+      <div class="mod"><h3>En línea</h3><p>Desde tu casa, tu coche o donde te sientas segura, seguro. Todos los días, 8 a 21 h.</p></div>
+      <div class="mod"><h3>Presencial</h3><p>CDMX (Del Valle, Narvarte, Clavería), Texcoco e Irapuato.</p></div>
+      <div class="mod"><h3>De pareja</h3><p>En línea y presencial en Irapuato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker">Preguntas frecuentes</span>
+    <h2 style="margin-bottom:40px">Lo que <span class="serif accent">suelen preguntarnos.</span></h2>
+    <div class="faq">
+      <details><summary>¿Cómo sé con quién empezar?</summary><p>Responde el cuestionario: con tus respuestas te recomendamos a las personas del equipo que mejor encajan con lo que buscas. También puedes revisar los perfiles y elegir directamente.</p></details>
+      <details><summary>¿Cuánto cuesta una sesión?</summary><p>Depende de la psicóloga o psicólogo y de la modalidad: individual desde $580 MXN y pareja $1,280 MXN. El precio de cada quien aparece en su perfil y en la agenda antes de reservar.</p></details>
+      <details><summary>¿Cuánto dura cada sesión?</summary><p>Entre 50 y 60 minutos, según la profesional. Lo ves en cada perfil.</p></details>
+      <details><summary>¿Cómo agendo?</summary><p>Da clic en “Agendar” en el perfil que elijas. Se abre nuestra agenda: elige el servicio con su nombre, la modalidad, el día y la hora.</p></details>
+      <details><summary>¿Tengo que comprometerme a muchas sesiones?</summary><p>No. Agendas sesión por sesión. Tu psicóloga o psicólogo te dirá cómo suele avanzar un proceso como el tuyo.</p></details>
+      <details><summary>¿Atienden adolescentes?</summary><p>Sí. Varias personas del equipo atienden adolescentes; en el cuestionario puedes indicar que la terapia es para tu hija o hijo.</p></details>
+      <details><summary>¿Qué pasa si no me siento a gusto?</summary><p>Es completamente válido. Escríbenos por WhatsApp y te ayudamos a encontrar a alguien más del equipo.</p></details>
+      <details><summary>¿Es confidencial?</summary><p>Sí. Todo lo que compartes en sesión está protegido por el secreto profesional.</p></details>
     </div>
   </div>
 </section>
@@ -209,13 +277,15 @@
       <g style="stroke:var(--main)"><circle cx="150" cy="150" r="121"/><circle cx="150" cy="150" r="87" stroke-width="13"/><circle cx="150" cy="150" r="53"/><circle cx="150" cy="150" r="18"/></g>
     </svg>
     <blockquote>Un árbol no esconde sus anillos de sequía, <b>los integra y sigue creciendo.</b></blockquote>
-    <p>Sanar es exactamente eso: no borrar lo vivido, sino dejar de dejar que gobierne lo que aún falta por crecer. Reserva tu espacio y deja que tu siguiente anillo cuente otra historia.</p>
-    <a class="cta" href="https://ladeconstruccion.site.agendapro.com/mx/sucursal/534388" target="_blank" rel="noopener">Agenda aquí →</a>
+    <div class="btns">
+      <a class="cta" href="cuestionario/">Empezar el cuestionario →</a>
+      <a class="cta ghost" href="https://hub.holaelo.app/agendar/la-deconstrucion-o96qjq/" target="_blank" rel="noopener">Ir directo a la agenda</a>
+    </div>
   </div>
 </section>
 
 <footer><div class="wrap">
-  <span>© La Deconstrucción</span>
+  <span>© La Deconstrucción · <a href="https://www.instagram.com/la_deconstruccion_/" target="_blank" rel="noopener">@la_deconstruccion_</a></span>
   <span>CDMX · Texcoco · Irapuato · En línea</span>
 </div></footer>
 
@@ -223,23 +293,19 @@
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
 </a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/psicologos.js"></script>
 <script>
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && window.gsap){
-    gsap.registerPlugin(ScrollTrigger);
-    // Entrada tranquila: el título sube línea por línea y los anillos se acomodan
-    const tl = gsap.timeline({defaults:{ease:"power3.out"}});
-    tl.from("h1 .line>span", {yPercent:110, duration:1.1, stagger:.12})
-      .from(".dots", {scale:.7, opacity:0, duration:1.2}, .1)
-      .from(".art svg", {rotation:-20, scale:.9, opacity:0, duration:1.4, transformOrigin:"50% 50%"}, .2)
-      .from(".welcome, .hero .lede, .hero .cta", {opacity:0, y:20, duration:.8, stagger:.12}, .5);
+  const cont = document.getElementById("psis");
+  cont.innerHTML = PSICOLOGOS.map(p => tarjeta(p)).join("");
 
-    gsap.from(".ticket", {scrollTrigger:{trigger:".tickets", start:"top 78%"}, opacity:0, y:60, stagger:.14, duration:.9});
-    gsap.from(".enf-item", {scrollTrigger:{trigger:".enf-grid", start:"top 75%"}, opacity:0, y:40, stagger:.15, duration:.9});
-    gsap.from(".close .rings", {scrollTrigger:{trigger:".close", start:"top 70%"}, rotation:-30, scale:.9, opacity:0, duration:1.2, transformOrigin:"50% 50%"});
-  }
+  document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = b.dataset.f;
+    cont.querySelectorAll(".psi").forEach(c => c.classList.toggle("oculto", f !== "todos" && !c.dataset.modos.split(" ").includes(f)));
+  }));
+
+  const nav = document.querySelector("nav.top");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), {passive:true});
 </script>
 </body>
 </html>

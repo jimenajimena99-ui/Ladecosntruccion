@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuentra a tu psicólogo · La Deconstrucción</title>
+<meta name="description" content="8 preguntas breves, gratis y en menos de 3 minutos. Te recomendamos con quién empezar tu terapia.">
+<meta property="og:title" content="¿Con quién empiezo terapia? · La Deconstrucción">
+<meta property="og:description" content="8 preguntas, menos de 3 minutos. Te recomendamos a la psicóloga o psicólogo ideal para ti.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  body{background:var(--paper);min-height:100svh}
+  nav.top{background:rgba(246,249,248,.94)}
+  main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+  .bar{height:8px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+  .bar i{display:block;height:100%;width:0;background:var(--main);transition:width .4s}
+  .meta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--soft);margin:10px 0 34px}
+  .meta button{background:none;border:0;font-weight:700;color:var(--ink);font-size:13px}
+  .meta button[hidden]{display:none}
+
+  .q{display:none}
+  .q.on{display:block;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}}
+  .q h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.02;letter-spacing:-.035em}
+  .q .hint{font-family:Newsreader,serif;font-style:italic;font-size:19px;color:var(--soft);margin-top:10px}
+  .ops{display:grid;gap:12px;margin-top:28px}
+  .ops.grid{grid-template-columns:1fr 1fr}
+  .op{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:18px;padding:16px 18px;font-size:17px;font-weight:600;transition:transform .15s,box-shadow .15s,background .15s}
+  .op:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pop)}
+  .op small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+  .op[aria-pressed="true"]{background:var(--main);color:#fff;border-color:var(--ink);box-shadow:5px 5px 0 var(--pop)}
+  .op[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+  .op .ck{flex:none;width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:grid;place-items:center;font-size:14px}
+  .op[aria-pressed="true"] .ck::after{content:"✓"}
+  .next{margin-top:28px}
+  .next[disabled]{opacity:.35;pointer-events:none}
+
+  .form{display:grid;gap:14px;margin-top:26px}
+  .form label{font-weight:700;font-size:15px;display:grid;gap:6px}
+  .form input,.form textarea{font:inherit;font-weight:400;border:2px solid var(--ink);border-radius:14px;padding:13px 14px;background:#fff;color:var(--ink)}
+  .form input:focus,.form textarea:focus{outline:3px solid var(--pop);outline-offset:1px}
+  .form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+  .form .chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--main)}
+  .acciones{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .saltar{background:none;border:0;text-decoration:underline;font-weight:600;color:var(--soft)}
+  .msg{font-size:14px;margin-top:6px}
+
+  .res h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.035em}
+  .res .hint{font-family:Newsreader,serif;font-style:italic;font-size:20px;color:var(--soft);margin:12px 0 30px}
+  .res .psis{grid-template-columns:1fr}
+  .res .psi:first-child{box-shadow:8px 8px 0 var(--pop)}
+  .otros{margin-top:30px;text-align:center}
+  .share{margin-top:44px;border:2px solid var(--ink);border-radius:24px;padding:24px;background:#fff;text-align:center}
+  .share h2{font-size:26px;margin:0 auto 8px;max-width:none}
+  .share p{color:var(--soft);font-size:15px}
+  .share .acciones{justify-content:center;margin-top:16px}
+
+  .intro{text-align:left}
+  .intro .big{font-weight:800;font-size:clamp(38px,6vw,60px);line-height:.98;letter-spacing:-.04em;color:var(--main)}
+  .intro .big .mark{color:var(--ink)}
+  .intro ul{list-style:none;display:grid;gap:10px;margin:26px 0 32px}
+  .intro li{display:flex;gap:10px;font-size:17px}
+  .intro li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--pop);border:2px solid var(--ink);margin-top:6px}
+
+  @media (max-width:560px){.ops.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="../">La Deconstrucción <i>terapia</i></a>
+  <button class="pill" id="compartirTop" type="button">Compartir ↗</button>
+</div></nav>
+
+<main>
+  <div id="progreso" hidden>
+    <div class="bar"><i id="barra"></i></div>
+    <div class="meta"><button id="atras" type="button">← Atrás</button><span id="cuenta"></span></div>
+  </div>
+
+  <!-- Intro -->
+  <section class="q on intro" data-intro>
+    <span class="kicker">Cuestionario gratis</span>
+    <p class="big" style="margin-top:14px">¿Con quién <span class="mark">empiezo</span> terapia?</p>
+    <ul>
+      <li>8 preguntas breves, menos de 3 minutos.</li>
+      <li>Te recomendamos a las personas del equipo que mejor encajan contigo.</li>
+      <li>Agendas directo, sin compromiso.</li>
+    </ul>
+    <button class="cta" type="button" id="empezar">Empezar →</button>
+  </section>
+
+  <div id="preguntas"></div>
+
+  <!-- Datos de contacto (opcional) -->
+  <section class="q" data-contacto>
+    <h1>¿Quieres que te contactemos?</h1>
+    <p class="hint">Opcional. Si nos dejas tus datos, alguien del equipo te escribe para resolver dudas. Si no, ve directo a tus resultados.</p>
+    <form class="form" id="form">
+      <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+      <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678" required></label>
+      <label>Correo (opcional)<input name="correo" type="email" autocomplete="email"></label>
+      <label>¿Algo más que quieras contarnos? (opcional)<textarea name="comentario" rows="3"></textarea></label>
+      <label class="chk"><input type="checkbox" name="acepto" required> Acepto que La Deconstrucción use estos datos solo para contactarme sobre mi terapia.</label>
+      <div class="acciones">
+        <button class="cta" type="submit" id="enviar">Enviar y ver resultados →</button>
+        <button class="saltar" type="button" id="saltar">Solo ver resultados</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Resultados -->
+  <section class="q res" data-res>
+    <span class="kicker">Tus resultados</span>
+    <h1 id="resTitulo">Estas personas encajan contigo.</h1>
+    <p class="hint" id="resHint"></p>
+    <div class="psis" id="recs"></div>
+    <div class="otros"><a class="pill" href="../#equipo">Ver a todo el equipo</a></div>
+    <div class="share">
+      <h2>¿Conoces a alguien a quien le ayudaría?</h2>
+      <p>Compártele este cuestionario. Sus respuestas son solo suyas.</p>
+      <div class="acciones">
+        <button class="cta" type="button" data-compartir>Compartir cuestionario ↗</button>
+        <button class="cta ghost" type="button" id="reiniciar">Volver a empezar</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="wa" href="https://wa.me/message/FCKBBMJKQZRLE1" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script>window.RAIZ = "../";</script>
+<script src="../assets/psicologos.js"></script>
+<script>
+/* ===== Configuración =====
+   Las respuestas se envían a este correo con FormSubmit (gratis).
+   La primera vez llega un correo de activación a esta dirección: hay que confirmarlo una sola vez. */
+const CORREO_RESPUESTAS = "jimenajimena99@gmail.com";
+
+/* ===== Preguntas ===== */
+const PREGUNTAS = [
+  { id: "para", t: "¿Para quién es la terapia?", ops: [
+    ["yo", "Para mí"], ["pareja", "Para mi pareja y para mí"], ["adolescente", "Para mi hija o hijo adolescente"] ] },
+  { id: "edad", t: "¿Qué edad tienes?", si: r => r.para === "yo", ops: [
+    ["adolescentes", "Menos de 18"], ["adultos", "Entre 18 y 59"], ["mayores", "60 o más"] ] },
+  { id: "temas", t: "¿Qué te gustaría trabajar?", hint: "Elige todo lo que aplique.", multi: true, grid: true, ops: [
+    ["ansiedad", "Ansiedad o preocupación"], ["depresion", "Tristeza o depresión"], ["duelo", "Una pérdida o duelo"],
+    ["trauma", "Algo difícil que viví"], ["violencia", "Violencia o abuso"], ["familia", "Relaciones o familia"],
+    ["autoestima", "Autoestima"], ["estres", "Estrés"], ["decisiones", "Una decisión importante"],
+    ["apego", "Apego o dependencia emocional"], ["adicciones", "Consumo o adicciones"], ["ira", "Enojo o ira"],
+    ["tca", "Mi relación con la comida"], ["tda", "Atención o TDAH"], ["sentido", "Sentido de vida o soledad"],
+    ["sexualidad", "Sexualidad"], ["infertilidad", "Embarazo o infertilidad"], ["vocacional", "Orientación vocacional"],
+    ["nose", "Todavía no lo sé"] ] },
+  { id: "modo", t: "¿Cómo prefieres tomar terapia?", ops: [
+    ["linea", "En línea", "Videollamada desde donde estés"], ["presencial", "Presencial", "En consultorio"], ["igual", "Me da igual"] ] },
+  { id: "lugar", t: "¿Qué consultorio te queda mejor?", si: r => r.modo === "presencial", ops: [
+    ["delvalle", "Col. del Valle, CDMX"], ["narvarte", "Narvarte, CDMX"], ["claveria", "Clavería, Azcapotzalco"],
+    ["texcoco", "Texcoco, Edo. Méx."], ["irapuato", "Irapuato, Gto."] ] },
+  { id: "estilo", t: "¿Qué estilo de terapia te late más?", ops: [
+    ["tcc", "Práctico, con herramientas", "Trabajar pensamientos y hábitos concretos"],
+    ["humanista", "Un espacio de escucha", "Conocerme y encontrar sentido"],
+    ["integrativo", "Una combinación de ambos"], ["nose", "No lo sé, recomiéndenme"] ] },
+  { id: "presupuesto", t: "¿Cuál es tu presupuesto por sesión?", ops: [
+    ["600", "Hasta $600"], ["700", "Hasta $700"], ["850", "Hasta $850"], ["9999", "Es flexible"] ] },
+  { id: "antes", t: "¿Has ido a terapia antes?", ops: [
+    ["no", "No, sería mi primera vez"], ["si", "Sí, y me funcionó"], ["si-no", "Sí, pero no me terminó de convencer"] ] },
+];
+
+const r = {};
+const params = new URLSearchParams(location.search);
+if (["yo", "pareja", "adolescente"].includes(params.get("para"))) r.para = params.get("para");
+
+const cont = document.getElementById("preguntas");
+cont.innerHTML = PREGUNTAS.map(q => `
+  <section class="q" data-q="${q.id}">
+    <h1>${q.t}</h1>${q.hint ? `<p class="hint">${q.hint}</p>` : ""}
+    <div class="ops${q.grid ? " grid" : ""}">
+      ${q.ops.map(([v, l, s]) => `<button type="button" class="op" data-v="${v}" aria-pressed="false">${q.multi ? '<span class="ck"></span>' : ""}<span>${l}${s ? `<small>${s}</small>` : ""}</span></button>`).join("")}
+    </div>
+    ${q.multi ? '<button class="cta next" type="button" disabled>Continuar →</button>' : ""}
+  </section>`).join("");
+
+const activas = () => PREGUNTAS.filter(q => !q.si || q.si(r));
+let paso = -1; // -1 intro, 0..n-1 preguntas, n contacto, n+1 resultados
+const historial = [];
+
+function mostrar(sel){
+  document.querySelectorAll(".q").forEach(s => s.classList.remove("on"));
+  document.querySelector(sel).classList.add("on");
+  scrollTo({top: 0, behavior: "smooth"});
+}
+function ir(i){
+  const qs = activas();
+  paso = i;
+  const prog = document.getElementById("progreso");
+  if (i < qs.length){
+    prog.hidden = false;
+    document.getElementById("barra").style.width = ((i) / qs.length * 100) + "%";
+    document.getElementById("cuenta").textContent = `Pregunta ${i + 1} de ${qs.length}`;
+    mostrar(`[data-q="${qs[i].id}"]`);
+  } else if (i === qs.length){
+    document.getElementById("barra").style.width = "100%";
+    document.getElementById("cuenta").textContent = "Último paso";
+    mostrar("[data-contacto]");
+  } else {
+    prog.hidden = true;
+    resultados();
+    mostrar("[data-res]");
+  }
+}
+function avanzar(){ historial.push(paso); ir(paso + 1); }
+
+document.getElementById("empezar").onclick = () => { historial.length = 0; ir(r.para ? 1 : 0); if (r.para) marcar("para"); };
+document.getElementById("atras").onclick = () => { if (historial.length) ir(historial.pop()); else { paso = -1; document.getElementById("progreso").hidden = true; mostrar("[data-intro]"); } };
+
+function marcar(id){
+  const v = r[id];
+  document.querySelectorAll(`[data-q="${id}"] .op`).forEach(b => b.setAttribute("aria-pressed", Array.isArray(v) ? v.includes(b.dataset.v) : b.dataset.v === v));
+}
+
+cont.addEventListener("click", e => {
+  const b = e.target.closest(".op"); const sec = e.target.closest("[data-q]");
+  if (!sec) return;
+  const q = PREGUNTAS.find(x => x.id === sec.dataset.q);
+  if (b){
+    if (q.multi){
+      let v = r[q.id] || [];
+      if (b.dataset.v === "nose") v = v.includes("nose") ? [] : ["nose"];
+      else { v = v.filter(x => x !== "nose"); v = v.includes(b.dataset.v) ? v.filter(x => x !== b.dataset.v) : [...v, b.dataset.v]; }
+      r[q.id] = v; marcar(q.id);
+      sec.querySelector(".next").disabled = !v.length;
+    } else {
+      r[q.id] = b.dataset.v; marcar(q.id);
+      setTimeout(avanzar, 220);
+    }
+  }
+  if (e.target.closest(".next")) avanzar();
+});
+
+/* ===== Recomendación ===== */
+function puntuar(p){
+  let s = 0, motivos = [];
+  const m = p.modalidades;
+  // Pareja: solo quien atiende parejas
+  if (r.para === "pareja") return p.pareja ? {s: 100, motivos: ["Atiende terapia de pareja"]} : null;
+  // Edad
+  const edad = r.para === "adolescente" ? "adolescentes" : (r.edad || "adultos");
+  const atiende = edad === "adolescentes" ? p.edades.some(e => e.startsWith("adolescentes")) : p.edades.includes(edad);
+  if (!atiende) return null;
+  // Modalidad y lugar
+  if (r.modo === "linea" && !m.linea) return null;
+  if (r.modo === "presencial"){
+    if (!m.presencial) return null;
+    if (r.lugar && p.lugares.includes(r.lugar)){ s += 6; motivos.push("Consultorio en " + LUGARES[r.lugar]); }
+    else s -= 4;
+  }
+  // Temas
+  const temas = (r.temas || []).filter(t => t !== "nose");
+  const coinc = temas.filter(t => p.temas.includes(t));
+  s += coinc.length * 3;
+  if (coinc.length){
+    const nombres = coinc.map(t => PREGUNTAS[2].ops.find(o => o[0] === t)[1].toLowerCase());
+    motivos.push("Acompaña " + nombres.slice(0, 3).join(", "));
+  }
+  // Estilo
+  if (r.estilo && r.estilo !== "nose" && p.estilo.includes(r.estilo)){ s += 3; motivos.push("Enfoque " + p.enfoque); }
+  // Presupuesto
+  const tope = Number(r.presupuesto || 9999);
+  const precio = r.modo === "presencial" ? (m.presencial || desde(p)) : r.modo === "linea" ? m.linea : desde(p);
+  if (precio <= tope){ s += 2; if (tope < 9999) motivos.push("Dentro de tu presupuesto ($" + precio + ")"); }
+  else s -= 3;
+  return {s, motivos};
+}
+
+function resultados(){
+  let lista = PSICOLOGOS.map(p => ({p, ...(puntuar(p) || {s: null})})).filter(x => x.s !== null).sort((a, b) => b.s - a.s);
+  const hint = document.getElementById("resHint");
+  if (!lista.length){
+    // Sin coincidencias exactas: relajamos modalidad
+    const guard = r.modo; r.modo = "igual";
+    lista = PSICOLOGOS.map(p => ({p, ...(puntuar(p) || {s: null})})).filter(x => x.s !== null).sort((a, b) => b.s - a.s);
+    r.modo = guard;
+    hint.textContent = "No encontramos a alguien con exactamente esa modalidad, pero estas personas encajan con lo que buscas.";
+  } else {
+    hint.textContent = r.para === "pareja" ? "Para terapia de pareja te recomendamos:" : "Las ordenamos según tus respuestas. Abre “Conocer más” para leer su perfil.";
+  }
+  document.getElementById("resTitulo").textContent = lista.length > 1 ? "Estas personas encajan contigo." : "Esta persona encaja contigo.";
+  document.getElementById("recs").innerHTML = lista.slice(0, 3).map(x => tarjeta(x.p, x.motivos.length ? "✓ " + x.motivos.join(" · ") : "")).join("");
+  window.__top = lista.slice(0, 3).map(x => x.p.nombre);
+}
+
+/* ===== Envío ===== */
+function legible(){
+  const out = {};
+  PREGUNTAS.forEach(q => {
+    if (r[q.id] === undefined) return;
+    const v = [].concat(r[q.id]).map(x => (q.ops.find(o => o[0] === x) || [x, x])[1]);
+    out[q.t] = v.join(", ");
+  });
+  return out;
+}
+const form = document.getElementById("form");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = document.getElementById("enviar"), msg = document.getElementById("msg");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  resultados();
+  const fd = Object.fromEntries(new FormData(form));
+  delete fd.acepto;
+  const datos = {
+    _subject: "Nuevo cuestionario · " + (fd.nombre || "sin nombre"),
+    _template: "table", _captcha: "false",
+    ...fd, ...legible(), "Recomendados": (window.__top || []).join(", ")
+  };
+  try{
+    const res = await fetch("https://formsubmit.co/ajax/" + CORREO_RESPUESTAS, {
+      method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"}, body: JSON.stringify(datos)
+    });
+    if (!res.ok) throw 0;
+    msg.textContent = "";
+    ir(activas().length + 1);
+    document.getElementById("resHint").textContent = "¡Gracias, " + fd.nombre + "! Te escribiremos pronto. Mientras, estas son tus recomendaciones.";
+  }catch(_){
+    msg.textContent = "No pudimos enviar tus datos. Puedes ver tus resultados y escribirnos por WhatsApp.";
+  }finally{
+    btn.disabled = false; btn.textContent = "Enviar y ver resultados →";
+  }
+});
+document.getElementById("saltar").onclick = () => ir(activas().length + 1);
+document.getElementById("reiniciar").onclick = () => { for (const k in r) delete r[k]; document.querySelectorAll(".op").forEach(b => b.setAttribute("aria-pressed", false)); document.querySelectorAll(".next").forEach(b => b.disabled = true); form.reset(); paso = -1; mostrar("[data-intro]"); };
+
+/* ===== Compartir (Instagram, WhatsApp, etc.) ===== */
+async function compartir(btn){
+  const url = location.origin + location.pathname;
+  const data = {title: "¿Con quién empiezo terapia?", text: "Responde 8 preguntas y encuentra a tu psicóloga o psicólogo en La Deconstrucción:", url};
+  try{
+    if (navigator.share){ await navigator.share(data); return; }
+    await navigator.clipboard.writeText(url);
+    const t = btn.textContent; btn.textContent = "¡Liga copiada!"; setTimeout(() => btn.textContent = t, 1800);
+  }catch(_){}
+}
+document.querySelectorAll("[data-compartir], #compartirTop").forEach(b => b.addEventListener("click", () => compartir(b)));
+</script>
+</body>
+</html>
